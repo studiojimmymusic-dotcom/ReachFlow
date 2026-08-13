@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReachFlow
 
-## Getting Started
+AI-powered prospect discovery and multichannel outreach. MVP focuses on the email workflow with architecture ready for WhatsApp (Sent.dm) and social DMs (Zernio).
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript + Tailwind
+- Supabase Auth + Postgres + RLS
+- Inngest (discovery, AI, outbound queue, inbound)
+- Apify discovery providers
+- OpenAI
+- Resend (send + webhooks + inbound replies)
+
+## Setup
+
+1. Copy `.env.example` to `.env.local` and fill required keys.
+2. Create a Supabase project and run `supabase/migrations/20260813000000_init.sql` (SQL editor or CLI).
+3. Verify your sending domain in Resend; set `RESEND_FROM_EMAIL` / `RESEND_FROM_NAME`.
+4. Configure Resend Receiving (managed `*.resend.app` or custom MX) into `RESEND_INBOUND_DOMAIN`.
+5. Point Resend webhooks to `https://YOUR_DOMAIN/api/webhooks/resend`.
+6. Install and run:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+In another terminal (for local jobs):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx inngest-cli@latest dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+- `npm run dev` — Next.js
+- `npm run build` — production build
+- `npm run lint` — ESLint
+- `npm run typecheck` — TypeScript
+- `npm test` — Vitest unit tests
 
-To learn more about Next.js, take a look at the following resources:
+## Core workflow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Sign up → create campaign → find prospects (YouTube + TikTok) → review/select → generate emails → approve → launch → Resend sends → delivery + reply tracking.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
