@@ -197,6 +197,9 @@ export default async function CampaignDetailPage({
                     <div>
                       <p className="font-medium">{run.provider}</p>
                       <p className="text-stone-500">{run.keyword}</p>
+                      {run.error_message ? (
+                        <p className="mt-1 text-xs text-red-600">{run.error_message}</p>
+                      ) : null}
                     </div>
                     <div className="text-right">
                       <StatusBadge status={run.status} />

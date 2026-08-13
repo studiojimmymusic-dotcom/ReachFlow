@@ -3,7 +3,13 @@ import { spawnSync } from "node:child_process";
 
 const scope = "studiojimmymusic-dotcoms-projects";
 const envFile = readFileSync(".env.local", "utf8");
-const skip = new Set(["VERCEL_OIDC_TOKEN"]);
+// Inngest keys are managed by the Vercel integration — never overwrite from .env.local.
+const skip = new Set([
+  "VERCEL_OIDC_TOKEN",
+  "INNGEST_EVENT_KEY",
+  "INNGEST_SIGNING_KEY",
+  "INNGEST_SERVE_ORIGIN",
+]);
 
 const vars = {};
 for (const line of envFile.split("\n")) {

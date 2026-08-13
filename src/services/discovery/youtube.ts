@@ -19,7 +19,7 @@ export const youtubeProfilesProvider: ProspectDiscoveryProvider = {
         maxTotalResults: input.maxResults,
         countryHint: input.countryHint ?? "NG",
         languageHint: "en",
-        discoveryMode: "channel",
+        discoveryMode: "both",
       },
     );
 
