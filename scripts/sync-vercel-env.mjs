@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 
 const scope = "studiojimmymusic-dotcoms-projects";
 const envFile = readFileSync(".env.local", "utf8");
-const skip = new Set(["VERCEL_OIDC_TOKEN", "INNGEST_EVENT_KEY", "INNGEST_SIGNING_KEY"]);
+const skip = new Set(["VERCEL_OIDC_TOKEN"]);
 
 const vars = {};
 for (const line of envFile.split("\n")) {
@@ -19,7 +19,7 @@ for (const line of envFile.split("\n")) {
   ) {
     value = value.slice(1, -1);
   }
-  if (skip.has(key) || value === "..." || value.includes("YOUR_PROJECT")) continue;
+  if (skip.has(key) || value === "..." || value.includes("YOUR_PROJECT") || value === "") continue;
   vars[key] = value;
 }
 
